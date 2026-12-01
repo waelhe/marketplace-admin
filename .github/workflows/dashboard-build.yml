@@ -16,18 +16,16 @@ on:
       - "pnpm-lock.yaml"
       - ".github/workflows/dashboard-build.yml"
       - "README.md"
+  # This workflow reports the required status check on main ("Materialize pinned
+  # Dashboard, apply overlay, type-check and build"), so every pull request must
+  # run it. A paths filter here would leave pull requests that touch no watched
+  # path stuck in "Expected - Waiting for status to be reported" and permanently
+  # unmergeable, per GitHub's documented behavior for skipped-but-required checks
+  # (https://docs.github.com/pull-requests/collaborating-with-pull-requests/
+  # collaborating-on-repositories-with-code-quality-features/
+  # troubleshooting-required-status-checks). Wasted heavy builds are bounded by
+  # the concurrency group below; push builds on main keep the paths filter.
   pull_request:
-    paths:
-      - "dashboard-overlay/**"
-      - "scripts/apply-dashboard-overlay.mjs"
-      - "platform-e2e/**"
-      - "platform-operations/**"
-      - "codegen-platform.ts"
-      - "scripts/sync-platform-graphql-schema.mjs"
-      - "package.json"
-      - "pnpm-lock.yaml"
-      - ".github/workflows/dashboard-build.yml"
-      - "README.md"
   workflow_dispatch:
   schedule:
     - cron: "17 6 * * 1"
